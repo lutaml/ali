@@ -1,0 +1,58 @@
+namespace Namespace {
+  uri "http://www.niso.org/schemas/ali/1.0/"
+  prefix "ali"
+}
+
+class FreeToRead {
+  attribute start_date, Date
+  attribute end_date, Date
+}
+
+class LicenseRef {
+  attribute start_date, Date
+  attribute applies_to, String
+  attribute uri, String
+}
+
+class Container {
+  attribute free_to_read, FreeToRead { cardinality 0..n }
+  attribute license_ref, LicenseRef { cardinality 0..n }
+}
+
+mapping xml FreeToRead {
+  element "free_to_read"
+  namespace Namespace
+  map_attribute "start_date" start_date
+  map_attribute "end_date" end_date
+}
+
+mapping xml LicenseRef {
+  element "license_ref"
+  namespace Namespace
+  map_attribute "start_date" start_date
+  map_attribute "applies_to" applies_to
+  map_content uri
+}
+
+mapping xml Container {
+  element "ali-container"
+  namespace Namespace
+  map_element "free_to_read" free_to_read
+  map_element "license_ref" license_ref
+}
+
+mapping key_value FreeToRead {
+  map "start_date" start_date
+  map "end_date" end_date
+}
+
+mapping key_value LicenseRef {
+  map "start_date" start_date
+  map "applies_to" applies_to
+  map "uri" uri
+}
+
+mapping key_value Container {
+  map "free_to_read" free_to_read
+  map "license_ref" license_ref
+}
